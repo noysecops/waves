@@ -16,7 +16,7 @@ spec:
       containers:
         - name: one
           image: alpine:latest
-          command: ["sh", "-c", "echo 'PreSync / wave 1'; sleep 5"]
+          command: ["sh", "-c", "echo 'PreSync / wave 1'; sleep 50"]
 ---
 # ---------- PreSync : wave 2 ----------
 apiVersion: batch/v1
@@ -35,7 +35,7 @@ spec:
       containers:
         - name: two
           image: alpine:latest
-          command: ["sh", "-c", "echo 'PreSync / wave 2 '; sleep 5"]
+          command: ["sh", "-c", "echo 'PreSync / wave 2 '; sleep 50"]
 ---
 # ---------- Sync hook : wave 1 ----------
 
@@ -55,7 +55,7 @@ spec:
       containers:
         - name: three
           image: alpine:latest
-          command: ["sh", "-c", "echo 'Sync hook / wave 1'; sleep 3"]
+          command: ["sh", "-c", "echo 'Sync hook / wave 1'; sleep 30"]
 ---
 # ---------- Sync hook : wave 2 ----------
 apiVersion: batch/v1
@@ -74,7 +74,7 @@ spec:
       containers:
         - name: four
           image: alpine:latest
-          command: ["sh", "-c", "echo 'Sync hook / wave 2'; sleep 3"]
+          command: ["sh", "-c", "echo 'Sync hook / wave 2'; sleep 30"]
 
 ---
 # ---------- Sync hook : wave 3 ----------
@@ -94,7 +94,7 @@ spec:
       containers:
         - name: five
           image: alpine:latest
-          command: ["sh", "-c", "echo 'Sync hook / wave 3'; sleep 3"]
+          command: ["sh", "-c", "echo 'Sync hook / wave 3'; sleep 30"]
 ---
 # ---------- PostSync : wave 1 ----------
 apiVersion: batch/v1
